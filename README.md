@@ -1,0 +1,40 @@
+# 소이랩 디자인 의뢰 시스템
+
+디자인 외주 의뢰서 작성 및 수정요청 소통 플랫폼.
+
+## 로컬 실행
+
+```bash
+npm install
+npm run dev
+```
+
+브라우저에서 `http://localhost:3000`으로 접속합니다.
+
+## 주요 기능
+
+| 기능 | 경로 |
+|------|------|
+| 의뢰 목록 | `/` |
+| 새 의뢰서 작성 | `/brief/new` |
+| 의뢰서 상세·상태 변경 | `/brief/[id]` |
+| 수정요청 작성 | `/brief/[id]/revision/new` |
+| 수정요청 상세 | `/brief/[id]/revision/[revId]` |
+| 인쇄용 의뢰서 | `/brief/[id]/print` |
+| 관리자 | `/admin` |
+
+## 기술 스택
+
+- Next.js 14 App Router + TypeScript
+- Tailwind CSS
+- SQLite (`better-sqlite3`)
+- `react-image-crop`
+
+## 파일 저장 위치
+
+- DB: `/data/design-requests.db`
+- 업로드 이미지: `/public/uploads/`
+
+## 배포 참고
+
+Vercel 배포는 데모 용도로는 가능하지만, SQLite DB와 업로드 파일은 서버리스 환경에서 지속 저장되지 않습니다. 실제 운영은 VPS 같은 지속 스토리지 환경을 권장합니다.
